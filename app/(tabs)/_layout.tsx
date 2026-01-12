@@ -1,9 +1,31 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { useAuth } from '@/hooks/useAuth';
+import { useAuthActions } from '@/hooks/useAuthActions';
+import { Tabs, Redirect } from 'expo-router';
+import { View, ActivityIndicator, TouchableOpacity } from 'react-native';
 
 export default function TabsLayout() {
+
+    const { user, loading } = useAuth();
+    const { logout } = useAuthActions();
+
+    if (loading) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color="#4F46E5" />
+            </View>
+        );
+    }
+    if (!user) {
+        return <Redirect href="/(auth)/login" />;
+    }
+
     return (
-        <Tabs screenOptions={{ headerShown: false }}>
+        <Tabs screenOptions={{ headerRight: () => (
+            <TouchableOpacity>
+                <Ionicons name="log-out-outline" size={24} color="black" onPress={logout} />
+            </TouchableOpacity>
+        )}}>
             <Tabs.Screen name="index" options={{
                 title: "Inicio",
                 tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />

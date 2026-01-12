@@ -1,13 +1,14 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import TabsLayout from './(tabs)/_layout';
 
-export default function App() {
+export default function RootLayout() {
   return (
-    <Stack>
+    <>
       <StatusBar style="auto" />
-      <TabsLayout />
-    </Stack>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="auth" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    </>
   );
 }
